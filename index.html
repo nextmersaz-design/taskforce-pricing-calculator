@@ -91,13 +91,13 @@ input{font-family:inherit}
 .theme-btn:hover{background:var(--sys-background-secondary)}
 .theme-btn .ico{font-size:1rem;line-height:1}
 
-.page{max-width:1080px;margin:0 auto;padding:var(--const-spacing-09) var(--const-spacing-08) var(--const-spacing-13)}
-.hero{margin-bottom:var(--const-spacing-09)}
+.page{max-width:1160px;margin:0 auto;padding:var(--const-spacing-09) var(--const-spacing-08) var(--const-spacing-13)}
+.hero{margin-bottom:var(--const-spacing-08)}
 .hero .eyebrow{color:var(--sys-text-tertiary);text-transform:uppercase;letter-spacing:.08em;
   font-size:.78rem;font-weight:600;margin:0 0 var(--const-spacing-04)}
 .hero h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 var(--const-spacing-05);line-height:1.2}
 .hero h1 .ai{background:var(--sys-ecosystemText-AI);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--sys-text-secondary);max-width:62ch;margin:0}
+.hero p{color:var(--sys-text-secondary);max-width:66ch;margin:0}
 
 .tabs{display:flex;gap:var(--const-spacing-03);margin-bottom:var(--const-spacing-08);
   background:var(--sys-background-secondary);padding:var(--const-spacing-03);border-radius:var(--const-radius-03)}
@@ -111,40 +111,38 @@ input{font-family:inherit}
 .panel.active{display:block}
 
 .card{background:var(--sys-background-secondaryElevated);border:1px solid var(--sys-background-stroke);
-  border-radius:var(--const-radius-04);padding:var(--const-spacing-08);box-shadow:var(--const-shadow-01);
-  margin-bottom:var(--const-spacing-08)}
-.card h2{margin:0 0 var(--const-spacing-03);font-size:1.2rem}
+  border-radius:var(--const-radius-04);padding:var(--const-spacing-07);box-shadow:var(--const-shadow-01);
+  margin-bottom:var(--const-spacing-08);overflow-x:auto}
+.card h2{margin:0 0 var(--const-spacing-03);font-size:1.15rem}
 .card .sub{color:var(--sys-text-tertiary);font-size:.9rem;margin:0 0 var(--const-spacing-06)}
 
-.users-row{display:flex;flex-wrap:wrap;align-items:end;gap:var(--const-spacing-08)}
-.field{display:flex;flex-direction:column;gap:var(--const-spacing-03)}
-.field label{font-size:.85rem;color:var(--sys-text-secondary);font-weight:600}
-.field input[type=number]{width:180px;padding:var(--const-spacing-05);font-size:1.05rem;
-  border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-02);
-  background:var(--sys-background-primary);color:var(--sys-text-primary)}
-.field input[type=number]:focus{outline:2px solid var(--sys-accent-active);outline-offset:-1px}
-.tier-info{flex:1;min-width:240px}
-.tier-badge{display:inline-block;padding:var(--const-spacing-03) var(--const-spacing-05);
-  border-radius:var(--const-radius-05);background:var(--sys-background-activeSoft);
-  color:var(--sys-text-activeStrong);font-weight:600;font-size:.9rem}
-.tier-price{color:var(--sys-text-secondary);font-size:.9rem;margin-top:var(--const-spacing-03)}
-
-.pos-list{display:flex;flex-direction:column;gap:var(--const-spacing-04)}
-.pos{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--const-spacing-05);
-  padding:var(--const-spacing-05) var(--const-spacing-06);border:1px solid var(--sys-background-stroke);
-  border-radius:var(--const-radius-03);background:var(--sys-background-primary)}
-.pos input[type=checkbox]{width:20px;height:20px;accent-color:var(--sys-controls-primaryActive);cursor:pointer;flex:none}
+.price-table{width:100%;border-collapse:collapse;min-width:820px}
+.price-table th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--sys-text-tertiary);font-weight:600;padding:var(--const-spacing-04) var(--const-spacing-04);
+  border-bottom:1px solid var(--sys-background-stroke);white-space:nowrap}
+.price-table td{padding:var(--const-spacing-05) var(--const-spacing-04);
+  border-bottom:1px solid var(--sys-background-stroke);vertical-align:middle}
+.price-table tr:last-child td{border-bottom:none}
+.price-table tr.total-row td{border-top:2px solid var(--sys-background-stroke);font-weight:600}
+.price-table input[type=checkbox]{width:20px;height:20px;accent-color:var(--sys-controls-primaryActive);cursor:pointer}
 .pos-name{font-weight:600}
-.pos-desc{color:var(--sys-text-tertiary);font-size:.85rem;margin-top:var(--const-spacing-02)}
-.pos-unit{display:inline-block;margin-top:var(--const-spacing-03);font-size:.75rem;color:var(--sys-text-secondary);
-  background:var(--sys-background-secondary);border-radius:var(--const-radius-05);padding:var(--const-spacing-02) var(--const-spacing-04)}
-.pos-amount{display:flex;align-items:center;gap:var(--const-spacing-03)}
-.pos-amount input{width:150px;padding:var(--const-spacing-04);font-size:.95rem;text-align:right;
+.pos-desc{color:var(--sys-text-tertiary);font-size:.82rem;margin-top:var(--const-spacing-02);max-width:34ch}
+.tier-badge{display:inline-block;padding:var(--const-spacing-02) var(--const-spacing-04);
+  border-radius:var(--const-radius-05);background:var(--sys-background-activeSoft);
+  color:var(--sys-text-activeStrong);font-weight:600;font-size:.75rem;margin-top:var(--const-spacing-03)}
+.unit{white-space:nowrap;color:var(--sys-text-secondary);font-size:.88rem}
+.num-cell input{width:110px;padding:var(--const-spacing-04);font-size:.95rem;text-align:right;
   border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-02);
   background:var(--sys-background-primary);color:var(--sys-text-primary)}
-.pos-amount input:disabled{opacity:.45}
-.pos-amount .cur{color:var(--sys-text-tertiary);font-size:.9rem}
-.pos .pos-amount input:focus{outline:2px solid var(--sys-accent-active);outline-offset:-1px}
+.num-cell input:disabled{opacity:.4}
+.num-cell input:focus{outline:2px solid var(--sys-accent-active);outline-offset:-1px}
+.rate-static{color:var(--sys-text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum-cell{font-family:var(--const-typography-family-wide);font-weight:600;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.sum-cell.zero{color:var(--sys-text-tertiary);font-weight:400;font-family:var(--const-typography-family-text)}
+.row-total-label{text-align:right;color:var(--sys-text-secondary)}
+.row-total-sum{font-family:var(--const-typography-family-wide);font-weight:600;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
 
 .totals{position:sticky;bottom:var(--const-spacing-05);z-index:30;
   background:var(--sys-background-modal);border:1px solid var(--sys-background-stroke);
@@ -168,10 +166,6 @@ input{font-family:inherit}
 
 @media (max-width:760px){
   .page{padding:var(--const-spacing-07) var(--const-spacing-05) var(--const-spacing-12)}
-  .pos{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
-  .pos-amount{grid-column:2}
-  .users-row{flex-direction:column;align-items:stretch}
-  .field input[type=number]{width:100%}
   .totals{padding:var(--const-spacing-05)}
   .t-item.total .t-value{font-size:1.25rem}
 }
@@ -195,7 +189,7 @@ input{font-family:inherit}
     <p class="eyebrow">MWS TaskForce · Калькулятор стоимости</p>
     <h1>Калькулятор стоимости <span class="ai">MWS TaskForce</span></h1>
     <p>Рассчитайте стоимость платформы MWS TaskForce: выберите тип решения (Cloud или On-Premises),
-      укажите количество пользователей и добавьте нужные услуги. Итог пересчитывается автоматически.</p>
+      укажите количество пользователей, человеко-часы и тарифы. Итог пересчитывается автоматически.</p>
   </section>
 
   <div class="tabs" role="tablist">
@@ -206,32 +200,43 @@ input{font-family:inherit}
   <!-- Cloud (SaaS) -->
   <section class="panel active" id="panelCloud" role="tabpanel">
     <div class="card">
-      <h2>Лицензия TaskForce</h2>
-      <p class="sub">Тарифный диапазон определяется количеством пользователей автоматически.</p>
-      <div class="users-row">
-        <div class="field">
-          <label for="users">Количество пользователей</label>
-          <input type="number" id="users" min="1" max="100000" step="1" value="10">
-        </div>
-        <div class="tier-info">
-          <span class="tier-badge" id="tierBadge">1–49 пользователей</span>
-          <div class="tier-price" id="tierPrice">10 000 ₽/пользователь/мес. без НДС · 12 200 ₽ с НДС 22%</div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Дополнительные услуги</h2>
-      <p class="sub">Отметьте нужные позиции и укажите стоимость — она рассчитывается индивидуально.</p>
-      <div class="pos-list" id="cloudList"></div>
+      <h2>Тарифы Cloud (SaaS)</h2>
+      <p class="sub">Тариф лицензии определяется количеством пользователей автоматически.
+        Позиции со «*» тарифицируются по кастомному тарифу: укажите количество и тариф за единицу.</p>
+      <table class="price-table" id="cloudTable">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Параметр тарификации</th>
+            <th>Ед. изм.</th>
+            <th>Кол-во</th>
+            <th>Тариф, ₽/ед.</th>
+            <th>Сумма, ₽/мес.</th>
+          </tr>
+        </thead>
+        <tbody id="cloudBody"></tbody>
+      </table>
     </div>
   </section>
 
   <!-- On-Premises -->
   <section class="panel" id="panelOnprem" role="tabpanel">
     <div class="card">
-      <h2>Состав решения On-Premises</h2>
-      <p class="sub">Все позиции рассчитываются индивидуально. Отметьте нужные и укажите стоимость.</p>
-      <div class="pos-list" id="onpremList"></div>
+      <h2>Тарифы On-Premises</h2>
+      <p class="sub">Все позиции тарифицируются по кастомному тарифу: отметьте позицию, укажите количество и тариф за единицу.</p>
+      <table class="price-table" id="onpremTable">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Параметр тарификации</th>
+            <th>Ед. изм.</th>
+            <th>Кол-во</th>
+            <th>Тариф, ₽/ед.</th>
+            <th>Сумма, ₽</th>
+          </tr>
+        </thead>
+        <tbody id="onpremBody"></tbody>
+      </table>
     </div>
   </section>
 
@@ -259,7 +264,7 @@ input{font-family:inherit}
 
   <div class="notes">
     <div><b>Инфраструктура MWS Cloud и Model Hub оплачиваются отдельно</b> (PAYG, по фактическому потреблению) и не включены в стоимость лицензии.</div>
-    <div>* — стоимость услуг рассчитывается индивидуально.</div>
+    <div>* — стоимость услуг рассчитывается индивидуально. Профессиональные сервисы (ежемесячные) тарифицируются в человеко-часах по кастомному тарифу.</div>
   </div>
 
   <footer class="footer">
@@ -280,91 +285,123 @@ var TIERS = [
   { min:100, max:Infinity, label:"100+ пользователей", price:5000, priceVat:6100 }
 ];
 
+/* mode: "license" — авто-тариф по числу пользователей;
+   "custom" — кол-во × кастомный тариф (для проф. сервисов ежемесячных — человеко-часы) */
 var CLOUD_POS = [
-  { id:"c-gateway", name:"AI шлюз для TaskForce *", desc:"", unit:"шт. /мес.", kind:"monthly" },
-  { id:"c-prof-m", name:"Профессиональные сервисы (ежемесячные) *", desc:"Ежемесячные работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"шт. /мес.", kind:"monthly" },
-  { id:"c-prof-o", name:"Профессиональные сервисы (разовые) *", desc:"Разовые работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"разовые", kind:"onetime" },
-  { id:"c-edu", name:"Проведение обучения/аудит бизнес-процессов *", desc:"Проведение обучения на компанию по TaskForce или ИИ на базе TaskForce", unit:"разовые", kind:"onetime" }
+  { id:"lic", name:"Лицензия TaskForce", desc:"", unit:"пользователь/мес.", kind:"monthly", mode:"license" },
+  { id:"c-gateway", name:"AI шлюз для TaskForce *", desc:"", unit:"шт. /мес.", kind:"monthly", mode:"custom" },
+  { id:"c-prof-m", name:"Профессиональные сервисы (ежемесячные) *", desc:"Ежемесячные работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"чел.-час/мес.", kind:"monthly", mode:"custom" },
+  { id:"c-prof-o", name:"Профессиональные сервисы (разовые) *", desc:"Разовые работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"чел.-час", kind:"onetime", mode:"custom" },
+  { id:"c-edu", name:"Проведение обучения/аудит бизнес-процессов *", desc:"Проведение обучения на компанию по TaskForce или ИИ на базе TaskForce", unit:"чел.-час", kind:"onetime", mode:"custom" }
 ];
 
 var ONPREM_POS = [
-  { id:"o-lic-m", name:"Лицензия на TaskForce (месячная) *", desc:"Лицензия на MWS TaskForce на месяц", unit:"шт. /мес.", kind:"monthly" },
-  { id:"o-lic-y", name:"Лицензия на TaskForce (годовая) *", desc:"Лицензия на MWS TaskForce на год", unit:"шт. /год", kind:"onetime" },
-  { id:"o-lic-p", name:"Лицензия на TaskForce (бессрочная) *", desc:"Лицензия на MWS TaskForce — бессрочная", unit:"разовые", kind:"onetime" },
-  { id:"o-gateway", name:"AI шлюз для TaskForce *", desc:"", unit:"шт. /мес.", kind:"monthly" },
-  { id:"o-infra", name:"Инфраструктура для TaskForce *", desc:"", unit:"разовые", kind:"onetime" },
-  { id:"o-deploy", name:"Развертывание платформы TaskForce *", desc:"Работы по развертыванию ПО", unit:"разовые", kind:"onetime" },
-  { id:"o-sup", name:"Техническая поддержка TaskForce *", desc:"Техническая поддержка продукта, рассчитывается в индивидуальном порядке", unit:"шт. /год", kind:"onetime" },
-  { id:"o-sup-y", name:"Техническая поддержка TaskForce для годовой лицензии *", desc:"Техническая поддержка клиентов с годовой лицензией на продукт длительностью 1 год", unit:"шт. /год", kind:"onetime" },
-  { id:"o-sup-p", name:"Техническая поддержка TaskForce для бессрочной лицензии *", desc:"Техническая поддержка клиентов с бессрочной лицензией на продукт длительностью 1 год", unit:"шт. /год", kind:"onetime" },
-  { id:"o-prof-m", name:"Профессиональные сервисы (ежемесячные) *", desc:"Ежемесячные работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"шт. /мес.", kind:"monthly" },
-  { id:"o-prof-o", name:"Профессиональные сервисы (разовые) *", desc:"Разовые работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"разовые", kind:"onetime" },
-  { id:"o-edu", name:"Проведение обучения/аудит бизнес-процессов *", desc:"Проведение обучения на компанию по TaskForce или ИИ на базе TaskForce", unit:"разовые", kind:"onetime" }
+  { id:"o-lic-m", name:"Лицензия на TaskForce (месячная) *", desc:"Лицензия на MWS TaskForce на месяц", unit:"шт. /мес.", kind:"monthly", mode:"custom" },
+  { id:"o-lic-y", name:"Лицензия на TaskForce (годовая) *", desc:"Лицензия на MWS TaskForce на год", unit:"шт. /год", kind:"onetime", mode:"custom" },
+  { id:"o-lic-p", name:"Лицензия на TaskForce (бессрочная) *", desc:"Лицензия на MWS TaskForce — бессрочная", unit:"разовые", kind:"onetime", mode:"custom" },
+  { id:"o-gateway", name:"AI шлюз для TaskForce *", desc:"", unit:"шт. /мес.", kind:"monthly", mode:"custom" },
+  { id:"o-infra", name:"Инфраструктура для TaskForce *", desc:"", unit:"разовые", kind:"onetime", mode:"custom" },
+  { id:"o-deploy", name:"Развертывание платформы TaskForce *", desc:"Работы по развертыванию ПО", unit:"разовые", kind:"onetime", mode:"custom" },
+  { id:"o-sup", name:"Техническая поддержка TaskForce *", desc:"Техническая поддержка продукта, рассчитывается в индивидуальном порядке", unit:"шт. /год", kind:"onetime", mode:"custom" },
+  { id:"o-sup-y", name:"Техническая поддержка TaskForce для годовой лицензии *", desc:"Техническая поддержка клиентов с годовой лицензией на продукт длительностью 1 год", unit:"шт. /год", kind:"onetime", mode:"custom" },
+  { id:"o-sup-p", name:"Техническая поддержка TaskForce для бессрочной лицензии *", desc:"Техническая поддержка клиентов с бессрочной лицензией на продукт длительностью 1 год", unit:"шт. /год", kind:"onetime", mode:"custom" },
+  { id:"o-prof-m", name:"Профессиональные сервисы (ежемесячные) *", desc:"Ежемесячные работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"чел.-час/мес.", kind:"monthly", mode:"custom" },
+  { id:"o-prof-o", name:"Профессиональные сервисы (разовые) *", desc:"Разовые работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"чел.-час", kind:"onetime", mode:"custom" },
+  { id:"o-edu", name:"Проведение обучения/аудит бизнес-процессов *", desc:"Проведение обучения на компанию по TaskForce или ИИ на базе TaskForce", unit:"чел.-час", kind:"onetime", mode:"custom" }
 ];
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function fmt(n){ return Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g,"\u202f") + " ₽"; }
+function fmtNum(n){ return Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g,"\u202f"); }
 function tierFor(users){
   for(var i=0;i<TIERS.length;i++){ if(users>=TIERS[i].min && users<=TIERS[i].max) return TIERS[i]; }
   return TIERS[0];
 }
-
-function renderList(host, items){
-  var html = "";
-  items.forEach(function(p){
-    html += '<div class="pos">' +
-      '<input type="checkbox" id="' + p.id + '" data-kind="' + p.kind + '" aria-label="' + esc(p.name) + '">' +
-      '<div><div class="pos-name">' + esc(p.name) + '</div>' +
-      (p.desc ? '<div class="pos-desc">' + esc(p.desc) + '</div>' : '') +
-      '<span class="pos-unit">' + esc(p.unit) + '</span></div>' +
-      '<div class="pos-amount"><input type="number" id="' + p.id + '-amt" min="0" step="1000" placeholder="0" disabled aria-label="Стоимость: ' + esc(p.name) + '"><span class="cur">₽</span></div>' +
-      '</div>';
-  });
-  host.innerHTML = html;
+function numVal(id){
+  var el = $(id);
+  if(!el) return 0;
+  var v = parseFloat(el.value);
+  return (isNaN(v) || v < 0) ? 0 : v;
 }
 
-function bindList(host){
-  host.addEventListener("change", function(e){
+function renderTable(bodyId, items){
+  var html = "";
+  items.forEach(function(p){
+    var cbCell, qtyCell, rateCell;
+    if(p.mode === "license"){
+      cbCell = '<td></td>';
+      qtyCell = '<td class="num-cell"><input type="number" id="users" min="1" max="100000" step="1" value="10" aria-label="Количество пользователей"></td>';
+      rateCell = '<td class="rate-static" id="licRate">10 000</td>';
+    } else {
+      cbCell = '<td><input type="checkbox" id="' + p.id + '" aria-label="' + esc(p.name) + '"></td>';
+      qtyCell = '<td class="num-cell"><input type="number" id="' + p.id + '-qty" min="0" step="1" placeholder="0" disabled aria-label="Количество: ' + esc(p.name) + '"></td>';
+      rateCell = '<td class="num-cell"><input type="number" id="' + p.id + '-rate" min="0" step="100" placeholder="0" disabled aria-label="Тариф за единицу: ' + esc(p.name) + '"></td>';
+    }
+    html += '<tr id="row-' + p.id + '">' + cbCell +
+      '<td><div class="pos-name">' + esc(p.name) + '</div>' +
+      (p.desc ? '<div class="pos-desc">' + esc(p.desc) + '</div>' : '') +
+      (p.mode === "license" ? '<span class="tier-badge" id="tierBadge">1–49 пользователей · с НДС 12 200 ₽</span>' : '') +
+      '</td>' +
+      '<td class="unit">' + esc(p.unit) + '</td>' +
+      qtyCell + rateCell +
+      '<td class="sum-cell zero" id="sum-' + p.id + '">0 ₽</td>' +
+      '</tr>';
+  });
+  $(bodyId).innerHTML = html;
+}
+
+function bindTable(bodyId, items){
+  var body = $(bodyId);
+  body.addEventListener("change", function(e){
     var t = e.target;
     if(t.type === "checkbox"){
-      var amt = $(t.id + "-amt");
-      if(amt){ amt.disabled = !t.checked; if(!t.checked){ amt.value = ""; } else { amt.focus(); } }
+      var qty = $(t.id + "-qty"), rate = $(t.id + "-rate");
+      if(qty){ qty.disabled = !t.checked; if(!t.checked){ qty.value = ""; } }
+      if(rate){ rate.disabled = !t.checked; if(!t.checked){ rate.value = ""; } }
+      if(t.checked && qty){ qty.focus(); }
       recalc();
     }
   });
-  host.addEventListener("input", function(e){
+  body.addEventListener("input", function(e){
     if(e.target.type === "number"){ recalc(); }
   });
 }
 
-function amountOf(id){
-  var cb = $(id), amt = $(id + "-amt");
-  if(!cb || !cb.checked || !amt) return 0;
-  var v = parseFloat(amt.value);
-  return isNaN(v) || v < 0 ? 0 : v;
+function rowSum(p){
+  var sumEl = $("sum-" + p.id);
+  var v = 0;
+  if(p.mode === "license"){
+    var users = parseInt($("users").value, 10);
+    if(isNaN(users) || users < 1) users = 1;
+    v = users * tierFor(users).price;
+  } else {
+    var cb = $(p.id);
+    if(cb && cb.checked){ v = numVal(p.id + "-qty") * numVal(p.id + "-rate"); }
+  }
+  if(sumEl){
+    sumEl.textContent = fmt(v);
+    sumEl.classList.toggle("zero", v === 0);
+  }
+  return v;
 }
 
 function recalc(){
   var monthly = 0, onetime = 0;
+  var items = (state.tab === "cloud") ? CLOUD_POS : ONPREM_POS;
 
   if(state.tab === "cloud"){
     var users = parseInt($("users").value, 10);
     if(isNaN(users) || users < 1) users = 1;
     var tier = tierFor(users);
-    monthly += users * tier.price;
-    $("tierBadge").textContent = tier.label;
-    $("tierPrice").textContent = fmt(tier.price) + "/пользователь/мес. без НДС · " + fmt(tier.priceVat) + " с НДС 22%";
-    CLOUD_POS.forEach(function(p){
-      var v = amountOf(p.id);
-      if(p.kind === "monthly") monthly += v; else onetime += v;
-    });
-  } else {
-    ONPREM_POS.forEach(function(p){
-      var v = amountOf(p.id);
-      if(p.kind === "monthly") monthly += v; else onetime += v;
-    });
+    $("licRate").textContent = fmtNum(tier.price);
+    $("tierBadge").textContent = tier.label + " · с НДС " + fmtNum(tier.priceVat) + " ₽";
   }
+
+  items.forEach(function(p){
+    var v = rowSum(p);
+    if(p.kind === "monthly") monthly += v; else onetime += v;
+  });
 
   var vat = monthly * VAT;
   $("sumMonthly").textContent = fmt(monthly);
@@ -403,13 +440,10 @@ function setTheme(theme){
 }
 
 function init(){
-  renderList($("cloudList"), CLOUD_POS);
-  renderList($("onpremList"), ONPREM_POS);
-  bindList($("cloudList"));
-  bindList($("onpremList"));
-
-  $("users").addEventListener("input", recalc);
-  $("users").addEventListener("change", recalc);
+  renderTable("cloudBody", CLOUD_POS);
+  renderTable("onpremBody", ONPREM_POS);
+  bindTable("cloudBody", CLOUD_POS);
+  bindTable("onpremBody", ONPREM_POS);
 
   $("tabCloud").addEventListener("click", function(){ setTab("cloud"); });
   $("tabOnprem").addEventListener("click", function(){ setTab("onprem"); });
