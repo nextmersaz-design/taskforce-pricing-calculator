@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор стоимости MWS TaskForce</title>
+<style>
+:root{
+  --const-typography-family-wide:"MTS Wide",sans-serif;
+  --const-typography-family-text:"MTS Text",sans-serif;
+  --const-palette-greyscale-000:#FFFFFF; --const-palette-greyscale-100:#F2F3F7;
+  --const-palette-greyscale-200:#E2E5EB; --const-palette-greyscale-300:#BBC1C7;
+  --const-palette-greyscale-400:#969FA8; --const-palette-greyscale-500:#626C77;
+  --const-palette-greyscale-600:#434A51; --const-palette-greyscale-700:#2C3135;
+  --const-palette-greyscale-800:#1D2023;
+  --const-spacing-01:0px; --const-spacing-02:2px; --const-spacing-03:4px; --const-spacing-04:8px;
+  --const-spacing-05:12px; --const-spacing-06:16px; --const-spacing-07:20px; --const-spacing-08:24px;
+  --const-spacing-09:32px; --const-spacing-10:36px; --const-spacing-11:40px; --const-spacing-12:48px;
+  --const-spacing-13:64px; --const-spacing-14:80px;
+  --const-radius-01:8px; --const-radius-02:12px; --const-radius-03:16px; --const-radius-04:20px;
+  --const-radius-05:24px; --const-radius-06:32px;
+  --const-shadow-01:0 1px 2px rgba(29,32,35,.06),0 1px 8px rgba(29,32,35,.04);
+  --const-shadow-02:0 2px 8px rgba(29,32,35,.08);
+  --const-shadow-03:0 4px 16px rgba(29,32,35,.10);
+  --const-shadow-05:0 16px 48px rgba(29,32,35,.24);
+
+  --sys-background-primary:#FFFFFF;
+  --sys-background-secondary:#F2F3F7;
+  --sys-background-secondaryElevated:#FFFFFF;
+  --sys-background-stroke:#E2E5EB;
+  --sys-background-overlay:rgba(29,32,35,.56);
+  --sys-background-modal:#FFFFFF;
+  --sys-background-inverted:#1D2023;
+  --sys-text-primary:#1D2023; --sys-text-secondary:#434A51; --sys-text-tertiary:#626C77;
+  --sys-text-inverted:#FFFFFF; --sys-text-primaryLink:#0150CE;
+  --sys-text-positiveStrong:#0E8A62; --sys-text-warningStrong:#B58900;
+  --sys-text-negativeStrong:#D42B1E; --sys-text-activeStrong:#0150CE;
+  --sys-text-highlightStrong:#9747FF;
+  --sys-background-activeSoft:rgba(1,80,206,.10); --sys-background-positiveSoft:rgba(14,138,98,.10);
+  --sys-background-warningSoft:rgba(181,137,0,.12); --sys-background-negativeSoft:rgba(212,43,30,.10);
+  --sys-background-highlightSoft:rgba(151,71,255,.12);
+  --sys-controls-primaryActive:#FF0032; --sys-controls-secondaryActive:#E2E5EB;
+  --sys-controls-hoverPrimary:#D10029;
+  --sys-accent-active:#0150CE; --sys-accent-positive:#0E8A62;
+  --sys-accent-warning:#F1C000; --sys-accent-negative:#F95721; --sys-accent-highlight:#9747FF;
+  --sys-brand-MTSRed:#FF0032;
+  --sys-ecosystemBackground-AI:linear-gradient(135deg,#9747FF 0%,#0150CE 55%,#0097FD 100%);
+  --sys-ecosystemText-AI:linear-gradient(90deg,#9747FF,#0150CE);
+}
+[data-theme="dark"]{
+  --sys-background-primary:#1D2023;
+  --sys-background-secondary:#2C3135;
+  --sys-background-secondaryElevated:#2C3135;
+  --sys-background-stroke:#434A51;
+  --sys-background-overlay:rgba(0,0,0,.66);
+  --sys-background-modal:#2C3135;
+  --sys-background-inverted:#FFFFFF;
+  --sys-text-primary:#F2F3F7; --sys-text-secondary:#BBC1C7; --sys-text-tertiary:#969FA8;
+  --sys-text-inverted:#1D2023; --sys-text-primaryLink:#66A3FF;
+  --sys-text-positiveStrong:#3DD598; --sys-text-warningStrong:#F1C000;
+  --sys-text-negativeStrong:#FF6B5E; --sys-text-activeStrong:#66A3FF;
+  --sys-text-highlightStrong:#B18AFF;
+  --sys-background-activeSoft:rgba(102,163,255,.14); --sys-background-positiveSoft:rgba(61,213,152,.14);
+  --sys-background-warningSoft:rgba(241,192,0,.14); --sys-background-negativeSoft:rgba(255,107,94,.14);
+  --sys-background-highlightSoft:rgba(177,138,255,.16);
+  --sys-controls-secondaryActive:#434A51;
+  --sys-accent-active:#66A3FF; --sys-accent-positive:#3DD598;
+  --sys-accent-warning:#F1C000; --sys-accent-negative:#FF6B5E; --sys-accent-highlight:#B18AFF;
+  --sys-ecosystemText-AI:linear-gradient(90deg,#B18AFF,#66A3FF);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sys-background-primary);color:var(--sys-text-primary);
+  font-family:var(--const-typography-family-text);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--const-typography-family-wide);font-weight:600}
+button{font-family:inherit}
+input{font-family:inherit}
+
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:var(--const-spacing-05);
+  padding:var(--const-spacing-05) var(--const-spacing-08);
+  background:var(--sys-background-primary);border-bottom:1px solid var(--sys-background-stroke)}
+.brand{display:flex;align-items:center;gap:var(--const-spacing-04);font-family:var(--const-typography-family-wide);
+  font-weight:600;font-size:1.05rem}
+.brand-mark{width:34px;height:34px;border-radius:var(--const-radius-01);background:var(--sys-brand-MTSRed);
+  color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex:none}
+.brand .ai{background:var(--sys-ecosystemText-AI);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar-spacer{flex:1}
+.theme-btn{display:flex;align-items:center;gap:var(--const-spacing-03);cursor:pointer;
+  border:1px solid var(--sys-background-stroke);background:var(--sys-background-secondaryElevated);
+  color:var(--sys-text-primary);border-radius:var(--const-radius-05);padding:var(--const-spacing-04) var(--const-spacing-06);
+  font-size:.9rem;box-shadow:var(--const-shadow-01)}
+.theme-btn:hover{background:var(--sys-background-secondary)}
+.theme-btn .ico{font-size:1rem;line-height:1}
+
+.page{max-width:1080px;margin:0 auto;padding:var(--const-spacing-09) var(--const-spacing-08) var(--const-spacing-13)}
+.hero{margin-bottom:var(--const-spacing-09)}
+.hero .eyebrow{color:var(--sys-text-tertiary);text-transform:uppercase;letter-spacing:.08em;
+  font-size:.78rem;font-weight:600;margin:0 0 var(--const-spacing-04)}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 var(--const-spacing-05);line-height:1.2}
+.hero h1 .ai{background:var(--sys-ecosystemText-AI);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sys-text-secondary);max-width:62ch;margin:0}
+
+.tabs{display:flex;gap:var(--const-spacing-03);margin-bottom:var(--const-spacing-08);
+  background:var(--sys-background-secondary);padding:var(--const-spacing-03);border-radius:var(--const-radius-03)}
+.tab{flex:1;border:none;cursor:pointer;border-radius:var(--const-radius-02);
+  padding:var(--const-spacing-05) var(--const-spacing-06);font-size:1rem;font-weight:600;
+  background:transparent;color:var(--sys-text-secondary);transition:background .15s,color .15s}
+.tab:hover{color:var(--sys-text-primary)}
+.tab.active{background:var(--sys-background-primary);color:var(--sys-text-primary);box-shadow:var(--const-shadow-01)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.card{background:var(--sys-background-secondaryElevated);border:1px solid var(--sys-background-stroke);
+  border-radius:var(--const-radius-04);padding:var(--const-spacing-08);box-shadow:var(--const-shadow-01);
+  margin-bottom:var(--const-spacing-08)}
+.card h2{margin:0 0 var(--const-spacing-03);font-size:1.2rem}
+.card .sub{color:var(--sys-text-tertiary);font-size:.9rem;margin:0 0 var(--const-spacing-06)}
+
+.users-row{display:flex;flex-wrap:wrap;align-items:end;gap:var(--const-spacing-08)}
+.field{display:flex;flex-direction:column;gap:var(--const-spacing-03)}
+.field label{font-size:.85rem;color:var(--sys-text-secondary);font-weight:600}
+.field input[type=number]{width:180px;padding:var(--const-spacing-05);font-size:1.05rem;
+  border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-02);
+  background:var(--sys-background-primary);color:var(--sys-text-primary)}
+.field input[type=number]:focus{outline:2px solid var(--sys-accent-active);outline-offset:-1px}
+.tier-info{flex:1;min-width:240px}
+.tier-badge{display:inline-block;padding:var(--const-spacing-03) var(--const-spacing-05);
+  border-radius:var(--const-radius-05);background:var(--sys-background-activeSoft);
+  color:var(--sys-text-activeStrong);font-weight:600;font-size:.9rem}
+.tier-price{color:var(--sys-text-secondary);font-size:.9rem;margin-top:var(--const-spacing-03)}
+
+.pos-list{display:flex;flex-direction:column;gap:var(--const-spacing-04)}
+.pos{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--const-spacing-05);
+  padding:var(--const-spacing-05) var(--const-spacing-06);border:1px solid var(--sys-background-stroke);
+  border-radius:var(--const-radius-03);background:var(--sys-background-primary)}
+.pos input[type=checkbox]{width:20px;height:20px;accent-color:var(--sys-controls-primaryActive);cursor:pointer;flex:none}
+.pos-name{font-weight:600}
+.pos-desc{color:var(--sys-text-tertiary);font-size:.85rem;margin-top:var(--const-spacing-02)}
+.pos-unit{display:inline-block;margin-top:var(--const-spacing-03);font-size:.75rem;color:var(--sys-text-secondary);
+  background:var(--sys-background-secondary);border-radius:var(--const-radius-05);padding:var(--const-spacing-02) var(--const-spacing-04)}
+.pos-amount{display:flex;align-items:center;gap:var(--const-spacing-03)}
+.pos-amount input{width:150px;padding:var(--const-spacing-04);font-size:.95rem;text-align:right;
+  border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-02);
+  background:var(--sys-background-primary);color:var(--sys-text-primary)}
+.pos-amount input:disabled{opacity:.45}
+.pos-amount .cur{color:var(--sys-text-tertiary);font-size:.9rem}
+.pos .pos-amount input:focus{outline:2px solid var(--sys-accent-active);outline-offset:-1px}
+
+.totals{position:sticky;bottom:var(--const-spacing-05);z-index:30;
+  background:var(--sys-background-modal);border:1px solid var(--sys-background-stroke);
+  border-radius:var(--const-radius-04);box-shadow:var(--const-shadow-05);
+  padding:var(--const-spacing-06) var(--const-spacing-08);margin-top:var(--const-spacing-08)}
+.totals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--const-spacing-06)}
+.t-item .t-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--sys-text-tertiary);
+  font-weight:600;margin-bottom:var(--const-spacing-02)}
+.t-item .t-value{font-family:var(--const-typography-family-wide);font-weight:600;font-size:1.3rem;
+  font-variant-numeric:tabular-nums}
+.t-item.total .t-value{color:var(--sys-controls-primaryActive);font-size:1.5rem}
+.t-item.onetime .t-value{color:var(--sys-text-highlightStrong);font-size:1.1rem}
+.t-item .t-note{font-size:.8rem;color:var(--sys-text-tertiary);margin-top:var(--const-spacing-02)}
+
+.notes{margin-top:var(--const-spacing-08);color:var(--sys-text-tertiary);font-size:.85rem;
+  display:flex;flex-direction:column;gap:var(--const-spacing-03)}
+.notes b{color:var(--sys-text-secondary)}
+
+.footer{margin-top:var(--const-spacing-10);padding-top:var(--const-spacing-06);
+  border-top:1px solid var(--sys-background-stroke);color:var(--sys-text-tertiary);font-size:.82rem}
+
+@media (max-width:760px){
+  .page{padding:var(--const-spacing-07) var(--const-spacing-05) var(--const-spacing-12)}
+  .pos{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
+  .pos-amount{grid-column:2}
+  .users-row{flex-direction:column;align-items:stretch}
+  .field input[type=number]{width:100%}
+  .totals{padding:var(--const-spacing-05)}
+  .t-item.total .t-value{font-size:1.25rem}
+}
+@media print{
+  .topbar,.tabs,.theme-btn{display:none}
+  .panel{display:block!important}
+  .totals{position:static;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">М</span><span>MWS <span class="ai">TaskForce</span></span></div>
+  <div class="topbar-spacer"></div>
+  <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">
+    <span class="ico" id="themeIco">🌙</span><span id="themeLabel">Тёмная тема</span>
+  </button>
+</header>
+<main class="page">
+  <section class="hero">
+    <p class="eyebrow">MWS TaskForce · Калькулятор стоимости</p>
+    <h1>Калькулятор стоимости <span class="ai">MWS TaskForce</span></h1>
+    <p>Рассчитайте стоимость платформы MWS TaskForce: выберите тип решения (Cloud или On-Premises),
+      укажите количество пользователей и добавьте нужные услуги. Итог пересчитывается автоматически.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabCloud" role="tab" aria-selected="true" type="button">Cloud (SaaS)</button>
+    <button class="tab" id="tabOnprem" role="tab" aria-selected="false" type="button">On-Premises</button>
+  </div>
+
+  <!-- Cloud (SaaS) -->
+  <section class="panel active" id="panelCloud" role="tabpanel">
+    <div class="card">
+      <h2>Лицензия TaskForce</h2>
+      <p class="sub">Тарифный диапазон определяется количеством пользователей автоматически.</p>
+      <div class="users-row">
+        <div class="field">
+          <label for="users">Количество пользователей</label>
+          <input type="number" id="users" min="1" max="100000" step="1" value="10">
+        </div>
+        <div class="tier-info">
+          <span class="tier-badge" id="tierBadge">1–49 пользователей</span>
+          <div class="tier-price" id="tierPrice">10 000 ₽/пользователь/мес. без НДС · 12 200 ₽ с НДС 22%</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Дополнительные услуги</h2>
+      <p class="sub">Отметьте нужные позиции и укажите стоимость — она рассчитывается индивидуально.</p>
+      <div class="pos-list" id="cloudList"></div>
+    </div>
+  </section>
+
+  <!-- On-Premises -->
+  <section class="panel" id="panelOnprem" role="tabpanel">
+    <div class="card">
+      <h2>Состав решения On-Premises</h2>
+      <p class="sub">Все позиции рассчитываются индивидуально. Отметьте нужные и укажите стоимость.</p>
+      <div class="pos-list" id="onpremList"></div>
+    </div>
+  </section>
+
+  <section class="totals" id="totals" aria-live="polite">
+    <div class="totals-grid">
+      <div class="t-item">
+        <div class="t-label">Ежемесячно без НДС</div>
+        <div class="t-value" id="sumMonthly">0 ₽</div>
+      </div>
+      <div class="t-item">
+        <div class="t-label">НДС 22%</div>
+        <div class="t-value" id="sumVat">0 ₽</div>
+      </div>
+      <div class="t-item total">
+        <div class="t-label">Итого в месяц с НДС</div>
+        <div class="t-value" id="sumMonthlyVat">0 ₽</div>
+      </div>
+      <div class="t-item onetime" id="onetimeItem" hidden>
+        <div class="t-label">Разовые расходы</div>
+        <div class="t-value" id="sumOnetime">0 ₽</div>
+        <div class="t-note" id="sumOnetimeVat"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="notes">
+    <div><b>Инфраструктура MWS Cloud и Model Hub оплачиваются отдельно</b> (PAYG, по фактическому потреблению) и не включены в стоимость лицензии.</div>
+    <div>* — стоимость услуг рассчитывается индивидуально.</div>
+  </div>
+
+  <footer class="footer">
+    Калькулятор носит справочный характер. Точная стоимость определяется коммерческим предложением MWS.
+    Данные: «Тарифы TaskForce» (SaaS / On-Premises, PAYG).
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var VAT = 0.22;
+
+var TIERS = [
+  { min:1, max:49, label:"1–49 пользователей", price:10000, priceVat:12200 },
+  { min:50, max:99, label:"50–99 пользователей", price:7000, priceVat:8540 },
+  { min:100, max:Infinity, label:"100+ пользователей", price:5000, priceVat:6100 }
+];
+
+var CLOUD_POS = [
+  { id:"c-gateway", name:"AI шлюз для TaskForce *", desc:"", unit:"шт. /мес.", kind:"monthly" },
+  { id:"c-prof-m", name:"Профессиональные сервисы (ежемесячные) *", desc:"Ежемесячные работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"шт. /мес.", kind:"monthly" },
+  { id:"c-prof-o", name:"Профессиональные сервисы (разовые) *", desc:"Разовые работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"разовые", kind:"onetime" },
+  { id:"c-edu", name:"Проведение обучения/аудит бизнес-процессов *", desc:"Проведение обучения на компанию по TaskForce или ИИ на базе TaskForce", unit:"разовые", kind:"onetime" }
+];
+
+var ONPREM_POS = [
+  { id:"o-lic-m", name:"Лицензия на TaskForce (месячная) *", desc:"Лицензия на MWS TaskForce на месяц", unit:"шт. /мес.", kind:"monthly" },
+  { id:"o-lic-y", name:"Лицензия на TaskForce (годовая) *", desc:"Лицензия на MWS TaskForce на год", unit:"шт. /год", kind:"onetime" },
+  { id:"o-lic-p", name:"Лицензия на TaskForce (бессрочная) *", desc:"Лицензия на MWS TaskForce — бессрочная", unit:"разовые", kind:"onetime" },
+  { id:"o-gateway", name:"AI шлюз для TaskForce *", desc:"", unit:"шт. /мес.", kind:"monthly" },
+  { id:"o-infra", name:"Инфраструктура для TaskForce *", desc:"", unit:"разовые", kind:"onetime" },
+  { id:"o-deploy", name:"Развертывание платформы TaskForce *", desc:"Работы по развертыванию ПО", unit:"разовые", kind:"onetime" },
+  { id:"o-sup", name:"Техническая поддержка TaskForce *", desc:"Техническая поддержка продукта, рассчитывается в индивидуальном порядке", unit:"шт. /год", kind:"onetime" },
+  { id:"o-sup-y", name:"Техническая поддержка TaskForce для годовой лицензии *", desc:"Техническая поддержка клиентов с годовой лицензией на продукт длительностью 1 год", unit:"шт. /год", kind:"onetime" },
+  { id:"o-sup-p", name:"Техническая поддержка TaskForce для бессрочной лицензии *", desc:"Техническая поддержка клиентов с бессрочной лицензией на продукт длительностью 1 год", unit:"шт. /год", kind:"onetime" },
+  { id:"o-prof-m", name:"Профессиональные сервисы (ежемесячные) *", desc:"Ежемесячные работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"шт. /мес.", kind:"monthly" },
+  { id:"o-prof-o", name:"Профессиональные сервисы (разовые) *", desc:"Разовые работы специалистов в рамках продукта или в рамках реализуемого проекта", unit:"разовые", kind:"onetime" },
+  { id:"o-edu", name:"Проведение обучения/аудит бизнес-процессов *", desc:"Проведение обучения на компанию по TaskForce или ИИ на базе TaskForce", unit:"разовые", kind:"onetime" }
+];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(n){ return Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g,"\u202f") + " ₽"; }
+function tierFor(users){
+  for(var i=0;i<TIERS.length;i++){ if(users>=TIERS[i].min && users<=TIERS[i].max) return TIERS[i]; }
+  return TIERS[0];
+}
+
+function renderList(host, items){
+  var html = "";
+  items.forEach(function(p){
+    html += '<div class="pos">' +
+      '<input type="checkbox" id="' + p.id + '" data-kind="' + p.kind + '" aria-label="' + esc(p.name) + '">' +
+      '<div><div class="pos-name">' + esc(p.name) + '</div>' +
+      (p.desc ? '<div class="pos-desc">' + esc(p.desc) + '</div>' : '') +
+      '<span class="pos-unit">' + esc(p.unit) + '</span></div>' +
+      '<div class="pos-amount"><input type="number" id="' + p.id + '-amt" min="0" step="1000" placeholder="0" disabled aria-label="Стоимость: ' + esc(p.name) + '"><span class="cur">₽</span></div>' +
+      '</div>';
+  });
+  host.innerHTML = html;
+}
+
+function bindList(host){
+  host.addEventListener("change", function(e){
+    var t = e.target;
+    if(t.type === "checkbox"){
+      var amt = $(t.id + "-amt");
+      if(amt){ amt.disabled = !t.checked; if(!t.checked){ amt.value = ""; } else { amt.focus(); } }
+      recalc();
+    }
+  });
+  host.addEventListener("input", function(e){
+    if(e.target.type === "number"){ recalc(); }
+  });
+}
+
+function amountOf(id){
+  var cb = $(id), amt = $(id + "-amt");
+  if(!cb || !cb.checked || !amt) return 0;
+  var v = parseFloat(amt.value);
+  return isNaN(v) || v < 0 ? 0 : v;
+}
+
+function recalc(){
+  var monthly = 0, onetime = 0;
+
+  if(state.tab === "cloud"){
+    var users = parseInt($("users").value, 10);
+    if(isNaN(users) || users < 1) users = 1;
+    var tier = tierFor(users);
+    monthly += users * tier.price;
+    $("tierBadge").textContent = tier.label;
+    $("tierPrice").textContent = fmt(tier.price) + "/пользователь/мес. без НДС · " + fmt(tier.priceVat) + " с НДС 22%";
+    CLOUD_POS.forEach(function(p){
+      var v = amountOf(p.id);
+      if(p.kind === "monthly") monthly += v; else onetime += v;
+    });
+  } else {
+    ONPREM_POS.forEach(function(p){
+      var v = amountOf(p.id);
+      if(p.kind === "monthly") monthly += v; else onetime += v;
+    });
+  }
+
+  var vat = monthly * VAT;
+  $("sumMonthly").textContent = fmt(monthly);
+  $("sumVat").textContent = fmt(vat);
+  $("sumMonthlyVat").textContent = fmt(monthly + vat);
+  if(onetime > 0){
+    $("onetimeItem").hidden = false;
+    $("sumOnetime").textContent = fmt(onetime) + " без НДС";
+    $("sumOnetimeVat").textContent = "с НДС 22%: " + fmt(onetime * (1 + VAT));
+  } else {
+    $("onetimeItem").hidden = true;
+  }
+}
+
+var state = { tab: "cloud" };
+
+function setTab(tab){
+  state.tab = tab;
+  var isCloud = tab === "cloud";
+  $("tabCloud").classList.toggle("active", isCloud);
+  $("tabOnprem").classList.toggle("active", !isCloud);
+  $("tabCloud").setAttribute("aria-selected", isCloud ? "true" : "false");
+  $("tabOnprem").setAttribute("aria-selected", !isCloud ? "true" : "false");
+  $("panelCloud").classList.toggle("active", isCloud);
+  $("panelOnprem").classList.toggle("active", !isCloud);
+  recalc();
+}
+
+function setTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  var dark = theme === "dark";
+  $("themeIco").textContent = dark ? "☀️" : "🌙";
+  $("themeLabel").textContent = dark ? "Светлая тема" : "Тёмная тема";
+  $("themeToggle").setAttribute("aria-pressed", dark ? "true" : "false");
+  try{ localStorage.setItem("taskforce-calc-theme", theme); }catch(e){}
+}
+
+function init(){
+  renderList($("cloudList"), CLOUD_POS);
+  renderList($("onpremList"), ONPREM_POS);
+  bindList($("cloudList"));
+  bindList($("onpremList"));
+
+  $("users").addEventListener("input", recalc);
+  $("users").addEventListener("change", recalc);
+
+  $("tabCloud").addEventListener("click", function(){ setTab("cloud"); });
+  $("tabOnprem").addEventListener("click", function(){ setTab("onprem"); });
+
+  $("themeToggle").addEventListener("click", function(){
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  var saved = null;
+  try{ saved = localStorage.getItem("taskforce-calc-theme"); }catch(e){}
+  if(saved !== "light" && saved !== "dark"){
+    saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  setTheme(saved);
+
+  setTab("cloud");
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+}else{
+  init();
+}
+})();
+</script>
+</body>
+</html>
